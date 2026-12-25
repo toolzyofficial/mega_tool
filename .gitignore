@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Production builds & hosting caches
+dist/
+build/
+.vercel/
+.render/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local downloaded binaries & temporary files
+server/yt-dlp.exe
+yt-dlp.exe
+tmp/
+*.tmp
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

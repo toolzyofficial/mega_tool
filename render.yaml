@@ -1,0 +1,30 @@
+services:
+  # Backend Media API (Video, Image & Audio Downloader with yt-dlp)
+  - type: web
+    name: toolzy-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/media/health
+    envVars:
+      - key: PORT
+        value: "8787"
+      - key: TOOLZY_MAX_DOWNLOAD_MB
+        value: "1000"
+      - key: TOOLZY_CORS_ORIGIN
+        sync: false # Set to your Static Site URL e.g. https://toolzy-web.onrender.com
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+  # Frontend React + Vite Static Site
+  - type: web
+    name: toolzy-web
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false # Set to your toolzy-api URL e.g. https://toolzy-api.onrender.com
